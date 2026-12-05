@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Websites in the Age of AI</title>
+<style>
+@property --h{syntax:'<number>';inherits:true;initial-value:250}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--a:hsl(var(--h) 95% 72%);--b:hsl(calc(var(--h) + 70) 90% 72%);--ink:#f2f7ff;--mut:#a9b2d6;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.14)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{height:100%;background:#02020a;color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;overflow:hidden;transition:--h 1.4s ease}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0}
+.st{position:absolute;inset:-5%;background:repeating-linear-gradient(90deg,transparent 0 34px,hsl(var(--h) 85% 45%/.28) 46px,transparent 58px);-webkit-mask:radial-gradient(ellipse 80% 70% at 30% 40%,#000,transparent);mask:radial-gradient(ellipse 80% 70% at 30% 40%,#000,transparent);animation:dr 40s linear infinite}
+@keyframes dr{to{background-position:116px 0}}
+.o{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:fl 14s ease-in-out infinite alternate}
+.o1{width:44vmax;height:44vmax;right:-14vmax;top:-18vmax;background:hsl(var(--h) 90% 28%)}
+.o2{width:36vmax;height:36vmax;left:-12vmax;bottom:-16vmax;background:hsl(calc(var(--h) + 70) 85% 34%);animation-delay:-6s}
+@keyframes fl{to{transform:translate(4vmax,3vmax) scale(1.15)}}
+.top{position:fixed;z-index:5;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);display:flex;justify-content:space-between;align-items:center;padding:0 clamp(16px,4vw,48px);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.top b{color:var(--a);font-weight:600}
+.ctl{display:flex;gap:8px;align-items:center}
+.ctl button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+.ctl button:hover{border-color:var(--a)}
+.scene{position:absolute;inset:0;z-index:2;padding:clamp(64px,10vh,96px) clamp(20px,6vw,88px) 112px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;opacity:0;pointer-events:none;transform:translateX(var(--x,0));filter:blur(14px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1),filter .8s}
+.scene.on{opacity:1;pointer-events:auto;transform:none;filter:none}
+.r{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.on .r{opacity:1;transform:none;transition-delay:calc(.3s + var(--i)*.11s)}
+.k{font-size:13px;letter-spacing:.22em;color:var(--a);text-transform:uppercase;margin-bottom:14px}
+h2{font-weight:300;font-size:clamp(30px,5.2vw,64px);line-height:1.05;margin-bottom:clamp(20px,4vh,40px);max-width:16ch}
+h1{font-weight:300;font-size:clamp(46px,9.5vw,128px);line-height:.98;letter-spacing:-.02em;background:linear-gradient(100deg,#fff,var(--a),var(--b),#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+.sub{font-size:clamp(18px,2.4vw,30px);color:var(--mut);margin-top:22px}
+.tag{font-size:12px;letter-spacing:.2em;color:var(--mut);margin-bottom:26px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;backdrop-filter:blur(6px);transition:border-color .3s,transform .3s}
+.cd:hover{border-color:var(--a)}
+.cd small{display:block;font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--a);margin-bottom:10px}
+.cd h3{font-weight:500;font-size:clamp(18px,2vw,24px);margin-bottom:8px}
+.cd p{color:var(--mut);font-size:15px;line-height:1.5;margin-top:4px}
+.cd p i{font-style:normal;font-weight:700;color:var(--a);margin-right:6px}
+.cd p:nth-of-type(2) i{color:var(--b)}
+.cd code{display:block;margin-top:14px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.45);color:var(--b);font:13px ui-monospace,Consolas,monospace}
+.ft{margin-top:clamp(20px,4vh,36px);font-size:clamp(18px,2.4vw,28px);font-weight:300;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.big{font-size:clamp(22px,3.4vw,42px);font-weight:300;line-height:1.35;max-width:26ch;color:var(--ink)}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+pre{background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:18px;padding:20px;font:clamp(12px,1.5vw,17px)/1.8 ui-monospace,Consolas,monospace;overflow-x:auto}
+pre span{display:block;white-space:pre}
+.v{color:#b6ff5c}.i{color:#6cb4ff}.p{color:#5cffd0}.o2c{color:#ff6cc8}
+.lg{display:grid;gap:10px}
+.lg div{border-left:3px solid;padding:6px 12px;background:var(--card);border-radius:0 12px 12px 0}
+.lg b{display:block;font-size:12px;letter-spacing:.16em}
+.lg span{color:var(--mut);font-size:14px}
+ul{list-style:none;display:grid;gap:12px;max-width:760px}
+li{display:flex;gap:14px;align-items:center;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:clamp(16px,2vw,22px)}
+li em{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#02020a;font-style:normal;font-weight:700;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(.7s + var(--i)*.22s)}
+.on li em{transform:scale(1)}
+.jr{position:fixed;z-index:5;left:clamp(20px,5vw,64px);right:clamp(20px,5vw,64px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);height:56px}
+.jr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jr polyline{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
+.nd{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1px solid var(--line);background:#0a0a1c;cursor:pointer;padding:0;transition:background .5s,border-color .5s}
+.nd.d{background:var(--a);border-color:var(--a)}
+.nd.c{width:16px;height:16px;margin:-8px 0 0 -8px}
+.cab{position:absolute;font-size:24px;margin:-16px 0 0 -16px;transition:left .95s cubic-bezier(.5,0,.2,1),top .95s cubic-bezier(.5,0,.2,1);filter:drop-shadow(0 0 10px var(--a));pointer-events:none;z-index:2}
+.nt{position:fixed;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translate(-50%,20px);width:min(92vw,720px);padding:14px 18px;border-radius:14px;background:rgba(10,10,28,.92);border:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.5;opacity:0;pointer-events:none;transition:.4s}
+.nt.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style></head>
+<body>
+<div class="bg"><div class="st"></div><div class="o o1"></div><div class="o o2"></div></div>
+<div class="top"><span id="ch"></span><div class="ctl"><span id="ct"></span><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button></div></div>
+<main id="m"></main>
+<div class="nt" id="nt"></div>
+<div class="jr" id="jr"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="pl"/></svg><div class="cab" id="cab">🚕</div></div>
+<script>
+const C=['Hook','Anatomy','Programming','Process','Safety','Takeaway'],H=[250,195,285,220,340,160];
+const CODE=[['v','score = 0'],['i','answer = input("Capital of Bangladesh? ")'],['p','if answer.strip().lower() == "dhaka":'],['p','    score = score + 1'],['o2c','    print("Correct! Score:", score)'],['p','else:'],['o2c','    print("Try again")']];
+const LG=[['VARIABLE','score holds the points','v','#b6ff5c'],['INPUT','the user types an answer','i','#6cb4ff'],['PROCESSING','is it correct? add a point','p','#5cffd0'],['OUTPUT','show the message','o2c','#ff6cc8']];
+// [chapter,type,kicker,title,items,foot,notes]
+const S=[
+[0,'t','Free webinar series · NeXT Innovation · Bangladesh','Websites in the age of AI','Understand it, then direct it.','','Assalamu alaikum, welcome everyone. Ask: where are you joining from, and have you ever written even one line of code? Yes or no is fine.'],
+[0,'c','Analogy','AI is a very fast taxi driver',[['AI','Drives fast','It never gets tired and it follows your words exactly.'],['YOU','Know the destination','Where are we going? Is this road the wrong one? That someone is you.']],'Without a destination, it will happily take you to the wrong place, quickly.','AI is a super-fast taxi driver. You must know your destination.'],
+[0,'c','Next 45 minutes','What we will learn',[['01','How a website works','Looking inside, like a doctor.'],['02','How developers build','The real five-step process.'],['03','Where AI helps','And how to direct it.'],['04','Where AI hurts','Quietly, if you don’t check.']],'No heavy coding today. I promise.','To direct AI, we first need to know what we are directing. Let’s open up a website and look inside.'],
+[1,'c','Anatomy of a website','A website is a human body',[['FRONT END','The face','Everything you see and touch.'],['BACK END','The brain','Thinks and decides.'],['DATABASE','The memory','Names, orders, marks.'],['API','The nerves','Messages in both directions.']],'No back end = just a poster.','A body with no brain is a statue. API: touch a hot cup, a signal travels to the brain and back. An API carries a request to the back end and brings the answer back.'],
+[1,'c','Inside the front end','Three layers: skeleton, style, behavior',[['HTML','The skeleton','Structure: this is a heading, a paragraph, a picture.','&lt;h1&gt;Cha Ghor&lt;/h1&gt;'],['CSS','Makeup and clothes','Colors, fonts, spacing, layout. Same skeleton, new look.','h1 { color: teal; }'],['JAVASCRIPT','Behavior','The menu opens when you tap it. “Correct!” appears.','menu.onclick = open']],'Try it: right-click any site, choose Inspect, and edit a heading.','Live demo: right-click, Inspect. Turn off CSS or edit a heading live. It changes only on my screen. I did not hack anyone.'],
+[1,'c','Parts you see every day','The parts of a real website',[['NAVBAR','The menu at the top','A map of the site.'],['IMAGES','Alive','Pictures make a site feel alive.'],['ALT TEXT','For readers and Google','A short description of the image, for screen readers and Google.'],['LINKS','Doors','Doors from one page to another.'],['FORMS + BUTTONS','Ears and hands','It listens, then says “send it.”']],'Start here: HTML basics take about a day. Try freeCodeCamp or MDN.','HTML is the easiest layer. Many people learn the basics in about a day. Free places: freeCodeCamp, MDN Web Docs, W3Schools.'],
+[2,'c','The secret','Every program has four parts',[['01 INPUT','What the user gives','A typed answer, a click, a photo.'],['02 PROCESSING','The thinking','If the answer is correct, add one point.'],['03 VARIABLES','Labeled boxes','Like a tiffin box labeled “score” with 3 inside.'],['04 OUTPUT','What it shows','A message, a score, a picture.']],'','From a calculator to a banking app, every program is made of just these four things.'],
+[2,'c','Back end language guide','Four names to know',[['PHP','Old and popular','Powers WordPress. Great for content and business sites.'],['PYTHON','Reads like English','Beginners, data, AI and automation.'],['JAVA','Strong and strict','Banks and big systems. Slower to learn, very stable.'],['JAVASCRIPT','One language','Front end and back end with Node.js.']],'','A programming language is a recipe for a very obedient but literal cook. It does what you write, not what you meant.'],
+[2,'k','Live in Python','Our quiz app, four parts',LG,'','Run quiz.py live: python quiz.py. Point at each color. Then ask: what should happen on a wrong answer?'],
+[2,'p','Which is best?','The language matters less than the logic','If you know input, output, processing and variables, you can cook in any kitchen. For a first language, pick Python or JavaScript: free lessons and a big community.','','Take 2 or 3 answers to the wrong-answer challenge: show a message, subtract a point, show the right answer. You just designed logic.'],
+[3,'c','The real process','Five steps, AI at every one',[['01','Understand','AI: brainstorms user questions.|You: know your users.'],['02','Plan','AI: drafts pages and fields.|You: judge the parts.'],['03','Build','AI: writes code fast.|You: spot what is wrong.'],['04','Connect','AI: writes API code.|You: know where it breaks.'],['05','Test','AI: writes test cases.|You: know “correct.”']],'AI is the speed. You are the direction.','Real development is not open the editor and start typing. At every step AI is the speed and you are the direction. Analogy: directing a film.'],
+[4,'c','The scary part','Beautiful, but not safe',[['01','Exposed secrets','Keys and passwords in front-end code'],['02','No input validation','Never trust what users type'],['03','Plain-text passwords','Store a hash, not the password'],['04','Missing access control','Logged in does not mean allowed'],['05','Accessibility','Alt text, readable colors, keyboard use']],'A beautiful house with no lock.','AI often writes code that works. But works is not the same as safe. Poll: which of these five would you have forgotten?'],
+[4,'l','Screenshot this','The safety checklist',['No passwords or keys visible in front-end code','Every form input is checked before it is used','Passwords are hashed, never plain text','Each page and action checks who is allowed','Alt text, readable colors, works on a phone','Ask AI to review its code, then check it yourself'],'','Ask AI to review this code for security problems and tell you what to fix. But you still need to understand the answer, otherwise you are trusting blindly.'],
+[5,'c','The final takeaway','Three things to remember',[['01','Understand the anatomy','Front end, back end, database, API.'],['02','Use AI to speed up','At every one of the five steps.'],['03','Keep the fundamentals','So you can guide AI and protect users.']],'AI will not replace people who understand. It replaces repetitive typing.','Show the poll result from the start. Coding is fun, like puzzles and LEGO. Everyone should learn the basics, tech or non-tech.'],
+[5,'c','Call to action','Do three small things this week',[['01','Learn basic HTML','Spend one afternoon on it.'],['02','Name the parts','Pick a site you like: navbar, alt text, form.'],['03','Write one strong prompt','Use today’s five ingredients.']],'In one word, type in the chat: what will you try this week?','Read a few answers aloud.']
+];
+const m=document.getElementById('m'),N=S.length;
+const rv=(c,n)=>`class="${c} r" style="--i:${n}"`;
+m.innerHTML=S.map((s,x)=>{const[ch,t,k,h,it,f]=s;let n=0,b='';
+ if(t=='t')return`<section class="scene"><div ${rv('tag',n++)}>${k}</div><h1 ${rv('',n++)}>${h}</h1><p ${rv('sub',n++)}>${it}</p></section>`;
+ b=`<div ${rv('k',n++)}>${k}</div><h2 ${rv('',n++)}>${h}</h2>`;
+ if(t=='c')b+='<div class="g">'+it.map(([a,c,d,e])=>`<div ${rv('cd',n++)}><small>${a}</small><h3>${c}</h3>${d.split('|').map(q=>`<p>${q.replace(/^(\w+):/,'<i>$1</i>')}</p>`).join('')}${e?`<code>${e}</code>`:''}</div>`).join('')+'</div>';
+ if(t=='k')b+=`<div class="two"><pre ${rv('',n++)}>`+CODE.map(([c,l])=>`<span class="${c}">${l}</span>`).join('')+`</pre><div class="lg">`+it.map(([a,d,c,col])=>`<div ${rv('',n++)} style="border-color:${col}"><b class="${c}">${a}</b><span>${d}</span></div>`).join('')+'</div></div>';
+ if(t=='p')b+=`<p ${rv('big',n++)}>${it}</p>`;
+ if(t=='l')b+='<ul>'+it.map(l=>`<li ${rv('',n++)}><em style="--i:${n}">✓</em>${l}</li>`).join('')+'</ul>';
+ if(f)b+=`<p ${rv('ft',n++)}>${f}</p>`;
+ return`<section class="scene">${b}</section>`}).join('');
+const sc=[...m.children],jr=document.getElementById('jr'),cab=document.getElementById('cab'),pts=[];
+const pos=i=>[3+i*94/(N-1),50+Math.sin(i*.9)*30];
+let pl='';const nds=[];
+for(let i=0;i<N;i++){const[x,y]=pos(i);pts.push([x,y]);pl+=`${x},${y*1} `;const d=document.createElement('button');d.className='nd'+(i==0||S[i][0]!=S[i-1][0]?' c':'');d.style.cssText=`left:${x}%;top:${y}%`;d.title=`${i+1}. ${S[i][3]}`;d.setAttribute('aria-label','Go to slide '+(i+1));d.onclick=()=>go(i);jr.appendChild(d);nds.push(d)}
+document.getElementById('pl').setAttribute('points',pl);
+let cur=-1,lock=0;
+const nt=document.getElementById('nt');
+function go(n){n=Math.max(0,Math.min(N-1,n));if(n==cur)return;const dir=n>cur?1:-1;
+ if(cur>=0){sc[cur].style.setProperty('--x',-dir*6+'%');sc[cur].classList.remove('on')}
+ const e=sc[n];e.style.setProperty('--x',dir*6+'%');void e.offsetWidth;e.scrollTop=0;e.classList.add('on');
+ cur=n;document.body.style.setProperty('--h',H[S[n][0]]);
+ cab.style.left=pts[n][0]+'%';cab.style.top=pts[n][1]+'%';
+ nds.forEach((d,i)=>d.classList.toggle('d',i<=n));
+ document.getElementById('ch').innerHTML=`<b>${String(S[n][0]+1).padStart(2,'0')}</b> · ${C[S[n][0]]}`;
+ document.getElementById('ct').textContent=`${String(n+1).padStart(2,'0')} / ${N}`;
+ nt.textContent=S[n][6];try{history.replaceState(null,'','#s'+(n+1))}catch(_){}}
+document.getElementById('pv').onclick=()=>go(cur-1);document.getElementById('nx').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{const k=e.key;if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}else if(k=='Home')go(0);else if(k=='End')go(N-1);else if(k=='n'||k=='N')nt.classList.toggle('on')});
+addEventListener('wheel',e=>{const s=sc[cur];if(Date.now()<lock||Math.abs(e.deltaY)<30)return;if(s.scrollHeight>s.clientHeight+4&&((e.deltaY>0&&s.scrollTop+s.clientHeight<s.scrollHeight-4)||(e.deltaY<0&&s.scrollTop>0)))return;lock=Date.now()+1000;go(cur+(e.deltaY>0?1:-1))},{passive:true});
+let tx=0,ty=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
+addEventListener('hashchange',()=>{const n=parseInt((location.hash.match(/s(\d+)/)||[])[1]);if(n)go(n-1)});
+const st=parseInt((location.hash.match(/s(\d+)/)||[])[1]);go(st?st-1:0);
+</script>
+</body></html>
